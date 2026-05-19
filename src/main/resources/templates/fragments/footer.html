@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<nav th:fragment="menu" class="navbar navbar-expand-md navbar-dark bg-dark mb-4">
+    <div class="container-fluid">
+        <a class="navbar-brand" th:href="@{/trips/home}">TripApp</a>
+
+        <div>
+            <a class="btn btn-outline-light me-2" th:href="@{/trips/home}">Home</a>
+            <a class="btn btn-outline-light me-2" th:href="@{/trips/tabla}">Trips</a>
+            <a class="btn btn-outline-light" th:href="@{/categorias/index}">Categorías</a>
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>

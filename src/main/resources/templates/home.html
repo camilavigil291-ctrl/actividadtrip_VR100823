@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Aplicación para publicar Ofertas de Viajes en El Salvador</title>
+
+    
+    <link th:href="@{/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+    <link th:href="@{/bootstrap/css/jumbotron.css}" rel="stylesheet">
+    <link th:href="@{/bootstrap/css/sticky-footer-navbar.css}" rel="stylesheet">
+</head>
+
+<body>
+
+
+<nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+    <a class="navbar-brand" href="#">TripApp</a>
+</nav>
+
+
+<main role="main">
+
+    <div class="jumbotron">
+        <div class="container">
+            <h1 class="display-5">Encuentra los mejores Trips en El Salvador.</h1>
+            <p>Puedes buscar por descripción y categoría.</p>
+
+            <form class="form-inline">
+                <input class="form-control mr-sm-2" type="search" placeholder="Escriba una búsqueda">
+                <select class="form-control mr-sm-2">
+                    <option>Todas las categorías</option>
+                </select>
+                <button class="btn btn-primary my-2 my-sm-0" type="submit">Buscar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <h3 class="text-center mb-4">TRIPS DESTACADOS</h3>
+
+       
+        <div class="row" th:each="trip : ${trips}">
+
+            <div class="col-md-3">
+                <img th:src="@{/images/{img}(img=${trip.imagen})}" 
+                     width="200" height="120">
+            </div>
+
+            <div class="col-md-9">
+
+                <h4 th:text="${trip.nombre}">Nombre</h4>
+
+                <p>
+                    <strong>Publicado:</strong>
+                    <span th:text="${#dates.format(trip.fecha, 'dd MMM yyyy')}"></span>
+                </p>
+
+                <p th:text="${trip.descripcion}">Descripción</p>
+
+                <a th:href="@{/trips/view/{id}(id=${trip.id})}" 
+                   class="btn btn-secondary btn-sm">
+                   Ver detalles »
+                </a>
+
+                <hr>
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer class="footer mt-auto py-3 bg-light">
+    <div class="container">
+        <span class="text-muted">© 2026 TripApp - Programación 3</span>
+    </div>
+</footer>
+
+
+<script th:src="@{/bootstrap/js/bootstrap.bundle.min.js}"></script>
+
+</body>
+</html>
