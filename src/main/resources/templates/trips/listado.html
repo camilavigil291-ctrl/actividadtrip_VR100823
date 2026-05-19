@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Listado de Trips</title>
+</head>
+<body>
+    <h1>Trips en El Salvador</h1>
+
+    <ol>
+        <li th:each="trip : ${listadoTrips}">
+            <span th:text="${trip.nombre}"></span> -
+            <span th:text="${trip.descripcion}"></span>
+
+            
+            <a th:href="@{/trips/view/{id}(id=${trip.id})}">
+                Ver detalle
+            </a>
+        </li>
+    </ol>
+
+    <br>
+    <a href="/tabla">Ver tabla</a>
+</body>
+</html>
